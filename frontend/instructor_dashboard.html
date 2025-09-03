@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"><title>Faculty Dashboard</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="module">
+    import { ensureRole } from "./assets/app.js";
+    import { loadInstructorDashboard } from "./assets/instructor.js";
+    window.addEventListener("DOMContentLoaded", ()=>{
+      ensureRole("instructor");
+      loadInstructorDashboard();
+    });
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">Faculty Dashboard</h1>
+    <div class="row"><div style="width:160px">Instructor Name</div><input id="instructorName" class="input" readonly></div>
+    <div class="row"><div style="width:160px">Course</div><select id="courseSelect" class="input"><option>Select</option></select></div>
+
+    <div class="section">
+      <h3 class="center">Roster</h3>
+      <table>
+        <thead><tr><th>Student ID</th><th>Student Name</th><th>Email</th><th>Marks</th></tr></thead>
+        <tbody id="rosterRows"></tbody>
+      </table>
+    </div>
+
+    <div class="row">
+      <div>Upload Results</div>
+      <input type="file" id="csvFile" accept=".csv">
+      <button id="uploadBtn" class="primary">Upload</button>
+    </div>
+
+    <div class="row" style="margin-top:20px;">
+      <div>Request For Changes</div>
+      <button id="requestBtn" class="primary">Request</button>
+      <div>Previous Requests</div>
+      <button id="prevReqBtn" class="primary">View</button>
+    </div>
+  </div>
+
+  <!-- Request popup -->
+  <div id="reqPopup" class="pop"><div class="panel">
+    <h3>Request For Changes</h3>
+    <div>Update Course Description</div><textarea id="reqDesc" class="input" style="height:100px"></textarea>
+    <div>Add/Edit Prerequisites</div><textarea id="reqPrereq" class="input" style="height:80px"></textarea>
+    <div class="row"><div>Change Course Capacity</div><input id="reqCap" class="input" value="30" style="width:120px"></div>
+    <div class="btns" style="justify-content:flex-end"><button id="reqCancel" class="secondary">Cancel</button><button id="reqSend" class="primary">Send</button></div>
+  </div></div>
+
+  <!-- Previous Requests popup -->
+  <div id="prevPopup" class="pop"><div class="panel">
+    <h3 class="center">Previous Requests</h3>
+    <div id="prevList" class="scroll-box"></div>
+    <div class="btns" style="justify-content:flex-end"><button id="prevBack" class="primary">Back</button></div>
+  </div></div>
+</body>
+</html>

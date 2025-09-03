@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"><title>Sign Up</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="module">
+    import { SERVICES, api, q } from "./assets/app.js";
+    window.addEventListener("DOMContentLoaded", async ()=>{
+      const deps = await api(`${SERVICES.dept}/departments`);
+      const quals = await api(`${SERVICES.catalog}/qualifications`);
+      const depSel = q("#dep"); depSel.innerHTML = deps.map(d=>`<option value="${d.id}">${d.name}</option>`).join("");
+      const qlist = q("#quals"); qlist.innerHTML = quals.map(x=>`<label><input type="checkbox" value="${x.name}"> ${x.name}</label>`).join("");
+
+      q("#signupBtn").onclick = async ()=>{
+        const name = q("#name").value.trim();
+        const email = q("#email").value.trim();
+        const password = q("#password").value.trim();
+        const department_id = parseInt(depSel.value);
+        const qualifications = [...qlist.querySelectorAll("input:checked")].map(x=>x.value);
+        await api(`${SERVICES.auth}/signup/student`, {method:"POST", body: JSON.stringify({name,email,password,department_id,qualifications})});
+        alert("Account created. Please login.");
+        window.location.href = "./login.html";
+      };
+    });
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">Sign Up</h1>
+    <div class="section">
+      <div class="row"><div style="width:160px">Name</div><input id="name" class="input"></div>
+      <div class="row"><div style="width:160px">Email</div><input id="email" class="input"></div>
+      <div class="row"><div style="width:160px">Password</div><input id="password" type="password" class="input"></div>
+      <div class="row"><div style="width:160px">Department</div><select id="dep" class="input"></select></div>
+      <div class="row"><div style="width:160px">Qualifications</div><div id="quals" class="scroll-box" style="flex:1"></div></div>
+      <div class="row" style="justify-content:flex-end"><button id="signupBtn" class="primary">Sign Up</button></div>
+    </div>
+  </div>
+</body>
+</html>

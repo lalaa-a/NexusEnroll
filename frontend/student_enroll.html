@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"><title>Enroll for Semester</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="module">
+    import { ensureRole } from "./assets/app.js";
+    import { loadEnrollPage } from "./assets/student.js";
+    window.addEventListener("DOMContentLoaded", ()=>{
+      ensureRole("student");
+      loadEnrollPage();
+    });
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h1 id="semesterLabel" class="title">Enroll</h1>
+    <div class="section">
+      <table>
+        <thead><tr><th>Course ID</th><th>Course Name</th><th>Instructor</th><th>Time</th><th>Location</th><th>Availability</th><th>Status</th></tr></thead>
+        <tbody id="courseRows"></tbody>
+      </table>
+      <div class="row" style="justify-content:space-between; margin-top:10px;">
+        <div class="badge">Added: <span id="addedCount">0/7</span></div>
+        <button id="startBtn" class="primary">Start</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

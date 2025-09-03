@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"><title>Course Details</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="module">
+    import { ensureRole } from "./assets/app.js";
+    import { loadCourseDetails } from "./assets/student.js";
+    window.addEventListener("DOMContentLoaded", ()=>{
+      ensureRole("student");
+      loadCourseDetails();
+    });
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h1 id="cname" class="title">Course</h1>
+    <div class="section">
+      <div><b>Course Description</b></div>
+      <textarea id="cdesc" class="input" readonly style="height:120px"></textarea>
+
+      <div class="row"><div>Instructor</div><input id="cinstructor" class="input" readonly></div>
+      <div class="row"><div>Available Seats</div><input id="cavail" class="input" readonly>
+           <div>Total Capacity</div><input id="ccap" class="input" readonly></div>
+
+      <div><b>Course Schedule</b></div>
+      <input id="cschedule" class="input" readonly>
+
+      <div style="margin-top:10px;"><b>Prerequisites</b></div>
+      <div id="cprereq"></div>
+
+      <div id="fullMsg" class="note-red" style="margin-top:10px;">The course capacity is Full</div>
+
+      <div class="row" style="justify-content:space-between; margin-top:20px;">
+        <button id="backBtn" class="secondary">Back</button>
+        <button id="actionBtn" class="primary">Enroll</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

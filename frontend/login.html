@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"><title>Login</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="module">
+    import { SERVICES, api, saveToken, decodeToken, q } from "./assets/app.js";
+    window.addEventListener("DOMContentLoaded", ()=>{
+      q("#loginBtn").onclick = async ()=>{
+        const email = q("#email").value.trim();
+        const password = q("#password").value;
+        const res = await api(`${SERVICES.auth}/login`, {method:"POST", body: JSON.stringify({email,password})});
+        saveToken(res.access_token);
+        const d = decodeToken();
+        if(d.role === "student"){
+          // show enroll page if not finalized for current semester
+          const sem = await api(`${SERVICES.enroll}/semester/current`);
+          const fin = await api(`${SERVICES.enroll}/finalized/${parseInt(d.sub)}?semester=${sem.number}`);
+          window.location.href = fin.finalized ? "./student_dashboard.html" : "./student_enroll.html";
+        }else if(d.role === "instructor"){
+          window.location.href = "./instructor_dashboard.html";
+        }else{
+          window.location.href = "./admin_dashboard.html";
+        }
+      };
+    });
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">Login</h1>
+    <div class="section">
+      <div class="row"><div style="width:160px">Email</div><input id="email" class="input"></div>
+      <div class="row"><div style="width:160px">Password</div><input id="password" type="password" class="input"></div>
+      <div class="row" style="justify-content:center"><button id="loginBtn" class="primary">Login</button></div>
+    </div>
+  </div>
+</body>
+</html>

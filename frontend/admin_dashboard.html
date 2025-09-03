@@ -1,0 +1,130 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"><title>Admin Dashboard</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="module">
+    import { ensureRole } from "./assets/app.js";
+    import { loadAdminDashboard } from "./assets/admin.js";
+    window.addEventListener("DOMContentLoaded", ()=>{
+      ensureRole("admin");
+      loadAdminDashboard();
+    });
+  </script>
+</head>
+<body>
+  <div class="container">
+    <div class="row" style="justify-content:space-between; align-items:center;">
+      <h1 class="title" style="flex:1">Admin Dashboard</h1>
+      <button id="notifBtn" class="primary">🔔 Notifications</button>
+    </div>
+
+    <!-- Manage Students -->
+    <div class="section">
+      <h3 class="center">Manage Students</h3>
+      <div class="row">
+        <input id="sQ" class="input" placeholder="Search">
+        <select id="sBy" class="input" style="max-width:160px;"><option value="id">ID</option><option value="name">Name</option><option value="email">Email</option></select>
+        <button id="sViewAll" class="primary">View All</button>
+        <button id="sAdd" class="primary">Add</button>
+      </div>
+      <table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Dept</th></tr></thead><tbody id="stuRows"></tbody></table>
+    </div>
+
+    <!-- Manage Instructors -->
+    <div class="section">
+      <h3 class="center">Manage Instructors</h3>
+      <div class="row">
+        <input id="iQ" class="input" placeholder="Search">
+        <select id="iBy" class="input" style="max-width:160px;"><option value="name">Name</option><option value="email">Email</option><option value="id">ID</option></select>
+        <button id="iViewAll" class="primary">View All</button>
+        <button id="iAdd" class="primary">Add</button>
+      </div>
+      <table><thead><tr><th>ID</th><th>Name</th><th>Email</th></tr></thead><tbody id="insRows"></tbody></table>
+    </div>
+
+    <!-- Manage Courses -->
+    <div class="section">
+      <h3 class="center">Manage Courses</h3>
+      <div class="row">
+        <input id="cQ" class="input" placeholder="Search">
+        <select id="cBy" class="input" style="max-width:160px;"><option value="id">Course ID</option><option value="name">Course Name</option></select>
+        <button id="cViewAll" class="primary">View All</button>
+        <button id="cAdd" class="primary">Add</button>
+      </div>
+      <table><thead><tr><th>Course ID</th><th>Course Name</th><th>Instructor</th><th>Capacity</th><th>Available</th><th>Published</th></tr></thead><tbody id="courseRows"></tbody></table>
+    </div>
+
+    <!-- Reports & Analytics -->
+    <div class="section">
+      <h3 class="center">Reports and Analytics</h3>
+      <div class="row">
+        <div>Department ID</div><input id="repDept" class="input" value="1" style="width:80px">
+        <div>Capacity Threshold</div><input id="repThresh" class="input" value="0.9" style="width:120px">
+        <button id="repRun" class="primary">Run</button>
+      </div>
+      <table><thead><tr><th>Course ID</th><th>Course Name</th><th>Enrolled/Capacity</th><th>Utilization %</th></tr></thead><tbody id="repRows"></tbody></table>
+    </div>
+  </div>
+
+  <!-- Notifications popup -->
+  <div id="notifPopup" class="pop"><div class="panel">
+    <h3 class="center">Notifications</h3>
+    <div id="notifList" class="scroll-box"></div>
+    <div class="btns" style="justify-content:flex-end"><button id="notifBack" class="primary">Back</button></div>
+  </div></div>
+
+  <!-- Add Student popup -->
+  <div id="addStuPopup" class="pop"><div class="panel">
+    <h3 class="center">Add Student</h3>
+    <div class="row"><div style="width:160px">Email</div><input id="addStuEmail" class="input"></div>
+    <div class="row"><div style="width:160px">Department</div><select id="addStuDeps" class="input"></select></div>
+    <div><b>Select Courses</b><div id="addStuCourses" class="scroll-box"></div><div class="badge">Added: <span id="addedCounter">0/7</span></div></div>
+    <div><b>Prerequisites</b><div id="addStuQuals" class="scroll-box"></div></div>
+    <div class="btns" style="justify-content:space-between"><button id="addStuBack" class="secondary">Back</button><button id="addStuSubmit" class="primary">Add</button></div>
+  </div></div>
+
+  <!-- Edit Student popup -->
+  <div id="editStuPopup" class="pop"><div class="panel">
+    <h3 class="center">Edit Student</h3>
+    <div class="row"><div style="width:160px">Student ID</div><input id="editStuId" class="input" readonly></div>
+    <div class="row"><div style="width:160px">Email</div><input id="editStuEmail" class="input" readonly></div>
+    <div class="row"><div style="width:160px">Department</div><input id="editStuDept" class="input" readonly></div>
+    <div><b>Course</b><div id="editStuCourses" class="scroll-box"></div><div class="badge">Added: <span id="editAddedCounter">0/7</span></div></div>
+    <div class="btns" style="justify-content:space-between"><button id="editStuBack" class="primary">Back</button><div></div></div>
+  </div></div>
+
+  <!-- Add Instructor popup -->
+  <div id="addInsPopup" class="pop"><div class="panel">
+    <h3 class="center">Add Instructor</h3>
+    <div class="row"><div style="width:160px">Name</div><input id="addInsName" class="input"></div>
+    <div class="row"><div style="width:160px">Email</div><input id="addInsEmail" class="input"></div>
+    <div class="btns" style="justify-content:space-between"><button id="addInsBack" class="secondary">Back</button><button id="addInsSubmit" class="primary">Add</button></div>
+  </div></div>
+
+  <!-- Edit Instructor popup -->
+  <div id="editInsPopup" class="pop"><div class="panel">
+    <h3 class="center">Edit Instructor</h3>
+    <div class="row"><div style="width:160px">Instructor ID</div><input id="editInsId" class="input" readonly></div>
+    <div class="row"><div style="width:160px">Email</div><input id="editInsEmail" class="input" readonly></div>
+    <h4>Courses (Read-only)</h4>
+    <table><thead><tr><th>Course ID</th><th>Course Name</th><th>No. of Students</th><th>Time</th><th>Location</th></tr></thead><tbody id="insCourseRows"></tbody></table>
+    <div class="btns" style="justify-content:space-between"><button id="editInsBack" class="primary">Back</button><div></div></div>
+  </div></div>
+
+  <!-- Edit/Add Course popup -->
+  <div id="courseEditPopup" class="pop"><div class="panel">
+    <h3 class="center" id="courseFormTitle">Course</h3>
+    <div class="row"><div style="width:160px">Course ID</div><input id="cfId" class="input"></div>
+    <div class="row"><div style="width:160px">Department</div><input id="cfDept" class="input" value="1"></div>
+    <div>Course Description</div><textarea id="cfDesc" class="input" style="height:100px"></textarea>
+    <div class="row"><div style="width:160px">Instructor Email</div><input id="cfInstr" class="input"></div>
+    <div class="row"><div>Available Seats</div><input id="cfAvail" class="input" style="width:160px">
+         <div>Total Capacity</div><input id="cfCap" class="input" style="width:160px"></div>
+    <div>Course Schedule (JSON array)</div><textarea id="cfSched" class="input" style="height:90px"></textarea>
+    <div>Prerequisites (JSON array of names)</div><textarea id="cfPrereq" class="input" style="height:90px"></textarea>
+    <div class="btns" style="justify-content:space-between"><button id="courseBack" class="secondary">Back</button><button id="courseSave" class="primary">Save Edits</button></div>
+  </div></div>
+
+</body>
+</html>
